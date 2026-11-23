@@ -100,7 +100,7 @@ def faq_items(meta):
         ("How current is the data?",
          f'The underlying data is an IMDb non-commercial dataset snapshot from <b>2026-07-12</b>.'),
         ("Who made this, and how should I cite it?",
-         'Built by <b>Michael Nocito</b>, a data analyst. You can cite it as '
+         'Built by <b>Michael Nocito</b>, an implementation analyst. You can cite it as '
          '“Hidden Gem Movies (Michael Nocito, 2026), michaelnocito.github.io/streaming-hidden-gems-list”. '
          'The underlying ratings and vote counts are derived from IMDb non-commercial datasets.'),
     ]
@@ -126,7 +126,7 @@ def build_jsonld(meta, movies, items):
         "@id": AUTHOR_URL + "/#michaelnocito",
         "name": "Michael Nocito",
         "url": AUTHOR_URL,
-        "jobTitle": "Data Analyst",
+        "jobTitle": "Implementation Analyst",
     }
     item_list = {
         "@type": "ItemList",
