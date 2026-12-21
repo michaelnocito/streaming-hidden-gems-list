@@ -12814,6 +12814,7 @@
 </style>
 
 
+
 <!-- soft-modern:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
 /* soft modern common v01 (2026-12-21): sparkle, 3D art and motion shared by the public app sites. Fluent Emoji 3D art (Microsoft, MIT). */
 .burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
@@ -13830,6 +13831,7 @@ function applyFilter() {
 </script>
 
 
+
 <!-- soft-modern-js:start --><script>window.SM_CFG={"art": {"💎": "gem_stone", "😐": "neutral_face"}, "scope": ".hero,.method,.vote-cell,.vwrap,.faq,footer", "reveal": ".faq details"};</script><script>
 /* soft modern apps v01 (2026-12-21): the homepage motion for the public app sites. Press sparkle, 3D art in place of chosen emoji, scroll reveal and desktop card tilt. Settings come from window.SM_CFG. All motion is off with reduced motion. */
 (function(){
@@ -13842,7 +13844,7 @@ const A=C.art||{},keys=Object.keys(A),base=C.base||'assets/art/';
 if(keys.length&&C.scope){const re=new RegExp('('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','g');
 const swap=()=>{document.querySelectorAll(C.scope).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
 ns.forEach(n=>{const pe=n.parentElement;if(!pe||pe.closest('script,style,textarea,code,pre,select,option,[contenteditable],.sheet,.sm-noart'))return;const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
-while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const g=document.createElement('img');g.className='art3d emo';g.src=base+A[m[1]]+'_3d_v01.webp';g.alt='';g.setAttribute('aria-hidden','true');g.decoding='async';f.appendChild(g);i=m.index+m[0].length}
+while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const g=document.createElement('img');g.className='art3d emo';g.src=base+A[m[1]]+'_3d_v01.webp';g.alt=m[1];g.decoding='async';f.appendChild(g);i=m.index+m[0].length}
 if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)})})};
 let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;swap()})};swap();new MutationObserver(go).observe(document.body,{childList:true,subtree:true,characterData:true});}
 if(C.reveal&&!rm.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
