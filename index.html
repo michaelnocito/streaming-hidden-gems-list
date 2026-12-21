@@ -12812,6 +12812,41 @@
     .steam-btn,.lfm-link,.imdb-link,.dlbtn{display:inline-flex;align-items:center;justify-content:center}
     footer p a,.repo{display:inline-flex;align-items:center;min-height:44px}
 </style>
+
+
+<!-- soft-modern:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+/* soft modern common v01 (2026-12-21): sparkle, 3D art and motion shared by the public app sites. Fluent Emoji 3D art (Microsoft, MIT). */
+.burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
+.burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#1aa3c7;animation:smburst .55s cubic-bezier(.2,.7,.3,1) forwards}
+.burst i.px{left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:1px;background:#6fd3ee}
+@keyframes smburst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.art3d{display:inline-block;filter:drop-shadow(0 6px 8px rgba(20,40,70,.18));transition:transform .3s cubic-bezier(.2,.8,.3,1.2)}
+img.art3d.emo{width:1.3em;height:1.3em;vertical-align:-.3em;filter:drop-shadow(0 2px 3px rgba(20,40,70,.18))}
+@media (hover:hover){a:hover .art3d,button:hover .art3d{transform:translateY(-2px) rotate(-4deg) scale(1.08)}}
+.smart{display:flex;justify-content:center;gap:18px;margin:0 auto 14px}
+.smart .art3d{width:64px;height:64px;animation:smbob 5s ease-in-out infinite}
+.smart .art3d:nth-child(2){width:78px;height:78px;animation-delay:-1.6s}
+.smart .art3d:nth-child(3){animation-delay:-3.2s}
+@keyframes smbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.art3d{animation:none!important;transition:none!important}}
+/* soft modern lists v01 (2026-12-21): the homepage look (Figtree, Aqua, plain dark background, flat cards, bold headline) for the Hidden Gems lists. Layout unchanged. */
+:root{--bg:#111319;--bg2:#161922;--card:#1a1d26;--card2:#222632;--line:#2c303c;--text:#eef1f6;--muted:#a6aec0;--gem:#6fd3ee;--gem-dim:#1f7f99;--shadow:none}
+html body{background:var(--bg)!important;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html button,html input,html select,html textarea{font-family:inherit}
+.hero h1{font-weight:800!important;letter-spacing:-.035em!important;background:linear-gradient(120deg,#ffffff 15%,#6fd3ee 60%,#1aa3c7 95%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero .eyebrow{border-color:var(--gem-dim)}
+.stat,.method,.card,.faq details,footer .repo,.tablewrap,.tscroll{border-radius:24px!important;box-shadow:none!important}
+.stat{border-radius:20px!important}
+.card{transition:transform .25s ease,border-color .25s ease;transform-style:preserve-3d}
+@media (hover:hover){.card:hover{border-color:var(--gem-dim)}}
+.filters button,.vbtn,.steam-btn,.sortbtn,.dlbtn{border-radius:999px!important;font-weight:700}
+.filters button.active,.vbtn.gem.chosen{background:linear-gradient(135deg,#1aa3c7,#0a5f78)!important;color:#fff!important;border-color:transparent!important}
+.controls{background:rgba(17,19,25,.88)!important}
+tbody tr:hover{background:rgba(111,211,238,.06)!important}
+thead th{background:var(--card2)}
+</style><!-- soft-modern:end -->
 </head>
 <body>
 <a class="sn-skip" href="#main">Skip to content</a>
@@ -12819,6 +12854,7 @@
 <header class="hero">
   <div class="wrap">
     <div data-site-crumb></div>
+    <div class="smart" aria-hidden="true"><img class="art3d" src="assets/art/gem_stone_3d_v01.webp" alt="" width="64" height="64" decoding="async"><img class="art3d" src="assets/art/clapper_board_3d_v01.webp" alt="" width="64" height="64" decoding="async"><img class="art3d" src="assets/art/popcorn_3d_v01.webp" alt="" width="64" height="64" decoding="async"></div>
     <span class="eyebrow">✦ Found with SQL, not marketing</span>
     <h1>Hidden Gem Movies</h1>
     <p class="sub">Films audiences love — that almost nobody has watched. I searched <b style="color:#fff">751,802</b> movies from IMDb's full dataset with SQL to surface the ones that win on craft, not marketing budget.</p>
@@ -13792,5 +13828,28 @@ function applyFilter() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 })();
 </script>
+
+
+<!-- soft-modern-js:start --><script>window.SM_CFG={"art": {"💎": "gem_stone", "😐": "neutral_face"}, "scope": ".hero,.method,.vote-cell,.vwrap,.faq,footer", "reveal": ".faq details"};</script><script>
+/* soft modern apps v01 (2026-12-21): the homepage motion for the public app sites. Press sparkle, 3D art in place of chosen emoji, scroll reveal and desktop card tilt. Settings come from window.SM_CFG. All motion is off with reduced motion. */
+(function(){
+const C=window.SM_CFG||{},rm=matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('pointerdown',e=>{if(rm.matches||e.button>0)return;const t=e.target.closest&&e.target.closest('a,button,[role=button]');if(!t)return;
+const b=document.createElement('span');b.className='burst';b.setAttribute('aria-hidden','true');b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';
+let h='';for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.random()*.5,r=20+Math.random()*18;h+='<i class="'+(i%3?'':'px')+'" style="--dx:'+(Math.cos(a)*r).toFixed(1)+'px;--dy:'+(Math.sin(a)*r).toFixed(1)+'px"></i>'}
+b.innerHTML=h;document.body.appendChild(b);setTimeout(()=>b.remove(),700)},{passive:true});
+const A=C.art||{},keys=Object.keys(A),base=C.base||'assets/art/';
+if(keys.length&&C.scope){const re=new RegExp('('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','g');
+const swap=()=>{document.querySelectorAll(C.scope).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const pe=n.parentElement;if(!pe||pe.closest('script,style,textarea,code,pre,select,option,[contenteditable],.sheet,.sm-noart'))return;const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
+while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const g=document.createElement('img');g.className='art3d emo';g.src=base+A[m[1]]+'_3d_v01.webp';g.alt='';g.setAttribute('aria-hidden','true');g.decoding='async';f.appendChild(g);i=m.index+m[0].length}
+if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)})})};
+let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;swap()})};swap();new MutationObserver(go).observe(document.body,{childList:true,subtree:true,characterData:true});}
+if(C.reveal&&!rm.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+const run=()=>{const vh=innerHeight;document.querySelectorAll(C.reveal).forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();if(r.top>vh*0.9){el.classList.add('rv');io.observe(el)}})};
+requestAnimationFrame(run);}
+if(C.tilt&&!rm.matches&&matchMedia('(hover:hover) and (min-width:1024px)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(C.tilt);document.querySelectorAll('[data-tilt]').forEach(x=>{if(x!==c){x.style.transform='';x.removeAttribute('data-tilt')}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.setAttribute('data-tilt','');c.style.transform='perspective(900px) rotateX('+(-y*3).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-2px)'},{passive:true});}
+})();
+</script><!-- soft-modern-js:end -->
 </body>
 </html>
