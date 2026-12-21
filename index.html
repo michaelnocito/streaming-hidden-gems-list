@@ -12847,6 +12847,8 @@ html button,html input,html select,html textarea{font-family:inherit}
 .controls{background:rgba(17,19,25,.88)!important}
 tbody tr:hover{background:rgba(111,211,238,.06)!important}
 thead th{background:var(--card2)}
+/* reduced motion v01 (2026-12-21): no card tilt and no 3D art hover motion when the visitor asks for less motion, even if the setting changes after the page loads. */
+@media (prefers-reduced-motion:reduce){html [data-tilt],html [data-sm-tilt],html a.tool[style*="perspective"],html .art3d{transform:none!important}}
 </style><!-- soft-modern:end -->
 </head>
 <body>
@@ -13850,7 +13852,7 @@ let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;swap()})};swa
 if(C.reveal&&!rm.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 const run=()=>{const vh=innerHeight;document.querySelectorAll(C.reveal).forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();if(r.top>vh*0.9){el.classList.add('rv');io.observe(el)}})};
 requestAnimationFrame(run);}
-if(C.tilt&&!rm.matches&&matchMedia('(hover:hover) and (min-width:1024px)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(C.tilt);document.querySelectorAll('[data-tilt]').forEach(x=>{if(x!==c){x.style.transform='';x.removeAttribute('data-tilt')}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.setAttribute('data-tilt','');c.style.transform='perspective(900px) rotateX('+(-y*3).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-2px)'},{passive:true});}
+if(C.tilt&&!rm.matches&&matchMedia('(hover:hover) and (min-width:1024px)').matches){document.addEventListener('pointermove',e=>{if(rm.matches)return;const c=e.target.closest&&e.target.closest(C.tilt);document.querySelectorAll('[data-tilt]').forEach(x=>{if(x!==c){x.style.transform='';x.removeAttribute('data-tilt')}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.setAttribute('data-tilt','');c.style.transform='perspective(900px) rotateX('+(-y*3).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-2px)'},{passive:true});}
 })();
 </script><!-- soft-modern-js:end -->
 </body>
