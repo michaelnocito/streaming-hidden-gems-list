@@ -12850,6 +12850,31 @@ thead th{background:var(--card2)}
 /* reduced motion v01 (2026-12-21): no card tilt and no 3D art hover motion when the visitor asks for less motion, even if the setting changes after the page loads. */
 @media (prefers-reduced-motion:reduce){html [data-tilt],html [data-sm-tilt],html a.tool[style*="perspective"],html .art3d{transform:none!important}}
 </style><!-- soft-modern:end -->
+<style id="header-fit">
+/* header fit v01 (2026-12-26): the list shows on arrival. Same header, less height; how an item qualifies opens with one tap. */
+header.hero{padding:16px 20px 14px}
+.hero .smart{margin:0 0 6px!important}
+.hero .smart img{width:44px!important;height:44px!important}
+.hero .eyebrow{margin-bottom:10px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:8px}
+.hero p.sub{font-size:clamp(15px,1.6vw,18px);margin-bottom:12px;max-width:760px}
+.stats{gap:10px;margin:4px auto}
+.stat{padding:8px 16px;min-width:0}
+.stat .num{font-size:20px}
+details.method{margin-top:12px;padding:0 20px!important}
+details.method>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700;color:#fff;list-style:none}
+details.method>summary::-webkit-details-marker{display:none}
+details.method>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details.method[open]>summary::after{transform:rotate(-135deg)}
+details.method[open]{padding-bottom:16px!important}
+@media (max-width:560px){
+  header.hero{padding:10px 14px 10px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .stat{padding:8px 4px}
+  .stat .num{font-size:16px}
+  .stat .lbl{font-size:12px;line-height:1.25;letter-spacing:0;text-transform:none}
+}
+</style>
 </head>
 <body>
 <a class="sn-skip" href="#main">Skip to content</a>
@@ -12867,9 +12892,8 @@ thead th{background:var(--card2)}
       <div class="stat"><div class="num">8.0+</div><div class="lbl">Rating minimum</div></div>
       <div class="stat"><div class="num">5k–50k</div><div class="lbl">Votes (the hidden band)</div></div>
     </div>
-    <div class="method">
-      <b>How a movie qualifies:</b> <span class="crit">rated 8.0 or higher (the average movie scores 6.13) with 5,000–50,000 votes</span> — enough opinions to trust the score, too few to be mainstream. Plus a real 60+ minute runtime and no adult titles. Of 347,689 movies anyone has ever rated, just 581 clear the bar — under 0.2%. <b>Here are all 581,</b> ranked by rating. The top picks carry a short write-up. <b>Think a rating is wrong?</b> Vote 💎 or 😐 on each one. Click a column header to re-sort.
-    </div>
+    <details class="method"><summary>How a movie qualifies</summary> <span class="crit">Rated 8.0 or higher (the average movie scores 6.13) with 5,000–50,000 votes</span> — enough opinions to trust the score, too few to be mainstream. Plus a real 60+ minute runtime and no adult titles. Of 347,689 movies anyone has ever rated, just 581 clear the bar — under 0.2%. <b>Here are all 581,</b> ranked by rating. The top picks carry a short write-up. <b>Think a rating is wrong?</b> Vote 💎 or 😐 on each one. Click a column header to re-sort.
+    </details>
   </div>
 </header>
 
